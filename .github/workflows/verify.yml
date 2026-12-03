@@ -1,0 +1,15 @@
+name: Verify the Hessenberg height bounds
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Verify the witness and the bounds for all orders
+        run: python3 verify.py
+      - name: Enumerate coefficient extrema through order eight
+        run: |
+          c++ -O2 -std=c++17 -Wall -Wextra -pedantic verify_extrema.cpp -o /tmp/verify-extrema
+          /tmp/verify-extrema

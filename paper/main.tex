@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs}
+\usepackage[margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Yusuke Saito},pdftitle={The cototient conjecture for zero-diagonal Hessenberg matrices}]{hyperref}
+\graphicspath{{../assets/}{assets/}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\htp}{ht}
+\title{\vspace{-1em}The cototient conjecture for\\zero-diagonal Hessenberg matrices}
+\author{Yusuke Saito}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Conjecture~11 in Thornton's Characteristic Polynomial Database predicts
+the maximum characteristic height of a family of upper Hessenberg
+matrices. The first disagreement occurs in order eight: the maximum is
+$100$, and exactly $243$ matrices attain it. We also obtain the exact
+maxima $246$ and $488$ in orders nine and ten. Two explicit Toeplitz
+families show that the proposed sequence underestimates the maximum
+at every order from eight onward.
+\end{abstract}
+
+\section{The first counterexample}
+Let $\mathcal H_n$ consist of the $n$-by-$n$ matrices with unit first
+subdiagonal, zero main diagonal, zeros below the first subdiagonal,
+and all strictly upper entries independently in $\{0,1,2\}$. The height
+of $f(x)=\sum c_jx^j$ is $\htp f=\max_j|c_j|$. Define
+$H_n=\max_{M\in\mathcal H_n}\htp\det(xI-M)$. Let
+$c_m=\min\{a\ge1:a-\varphi(a)=2^m\}$, where $\varphi$ is Euler's
+totient. This is sequence A058764 \cite{oeis}.
+
+Thornton's Conjecture~11 compares $H_n$ with $c_{n-2}$ \cite{cpdb}.
+The index shift is fixed by the database table starting with matrix
+order two and by OEIS's offset zero. Its six entries, $2,4,6,12,24,48$,
+agree through order seven \cite{family}. Fasi's 2021 account still
+lists Conjecture~11 as open \cite{fasi}.
+
+Let $A_n$ have entry $2$ on superdiagonals $1,2,6$ and zero on all
+other superdiagonals. Direct computation gives
+\[
+ \det(xI-A_8)=x^8-14x^6-12x^5+60x^4+80x^3-56x^2-100x-8 .
+\]
+Its height is $100$, while $c_6=96$. Already
+$96-\varphi(96)=64$ proves $c_6\le96$, which suffices for a
+counterexample. Furthermore $100-\varphi(100)=60$ is not a power of
+two, so $100$ occurs nowhere in the cototient sequence.
+
+\begin{theorem}\label{thm:full}
+The first ten heights $H_1,\ldots,H_{10}$ are
+$1,2,4,6,12,24,48,100,246,488$. In order eight precisely $3^5$
+matrices attain the maximum. For every $n\ge8$ one has
+$H_n>3\cdot2^{n-3}\ge c_{n-2}$.
+\end{theorem}
+
+\newpage
+\section{A coefficient bound from disjoint intervals}
+For $M=(m_{ij})\in\mathcal H_n$ let $P_j(x)$ be the characteristic
+polynomial of its leading $j$-by-$j$ block, with $P_0=1$. Expansion
+in the last column gives
+\begin{equation}\label{eq:general}
+ P_j=xP_{j-1}-\sum_{i=1}^{j-1}m_{ij}P_{i-1}.
+\end{equation}
+Indeed, upon selecting the entry $-m_{ij}$, the trailing part of the
+minor is triangular with diagonal entries $-1$. Its sign cancels the
+cofactor sign and leaves $-m_{ij}P_{i-1}$.
+Iterating \eqref{eq:general} partitions $[n]$ into consecutive blocks.
+A singleton contributes $x$, and a block $[i,j]$ of length at least
+two contributes $-m_{ij}$. Consecutive nonsingleton blocks are allowed.
+
+For $2\le d\le n$, the coefficient of $x^{n-d}$ comes from words with
+$n-d$ singletons. If there are $r$ longer blocks, their lengths sum to
+$d$ and each is at least two. Their ordered lengths can be chosen in
+$\binom{d-r-1}{r-1}$ ways. Distributing the $n-d$ singletons among
+the $r+1$ gaps before, between and after these blocks gives
+$\binom{n-d+r}{r}$ choices. Each resulting term has sign $(-1)^r$
+or is zero, and absolute value at most $2^r$. Therefore, writing
+\[
+ B_\epsilon(n,d)=
+ \sum_{\substack{1\le r\le d/2\\ r\equiv\epsilon\pmod 2}}
+  2^r\binom{d-r-1}{r-1}\binom{n-d+r}{r},
+\]
+we have
+\begin{equation}\label{eq:bound}
+ -B_1(n,d)\ \le\ [x^{n-d}]P_n(x)\ \le\ B_0(n,d).
+\end{equation}
+The coefficients at drops $d=0,1$ are respectively one and zero.
+At $n=8$, the two bounds before attaching their signs are
+\[
+\begin{array}{c|rrrrrrr}
+ d&2&3&4&5&6&7&8\\\hline
+ B_0(8,d)&0&0&60&80&72&48&36\\
+ B_1(8,d)&14&12&10&8&86&100&50
+\end{array}
+\]
+so only the coefficient of $x$, with negative sign, can attain $100$.
+At all orders through ten the largest absolute bound is attained by
+$A_n$. Here $d$ indicates one attaining drop:
+\[
+\begin{array}{c|rrrrrrrrrr}
+ n&1&2&3&4&5&6&7&8&9&10\\\hline
+ d&0&2&2&2&4&4&5&7&7&7\\
+ \text{upper bound}
+ &1&2&4&6&12&24&48&100&246&488\\
+ {}[x^{n-d}]\det(xI-A_n)&1&-2&-4&-6&12&24&48&-100&-246&-488
+\end{array}
+\]
+The two rows are independently obtained from \eqref{eq:bound} and from
+\eqref{eq:general}, respectively. In the latter recurrence, $A_n$
+uses just $P_n=xP_{n-1}-2(P_{n-2}+P_{n-3}+P_{n-7})$, with negative
+indices interpreted as zero.
+More generally, the same witness gives the sharp coefficient bound
+\[
+ \min_{M\in\mathcal H_n}[x^{n-7}]\det(xI-M)
+ =-2(n-6)-24\binom{n-4}{3}\qquad(n\ge7).
+\]
+At drop seven the negative terms use lengths $7$ or $2,2,3$,
+all with weight two in $A_n$. The positive terms use lengths $2,5$
+or $3,4$, each containing a zero weight. Hence $A_n$ attains
+$-B_1(n,7)$ for every $n\ge7$.
+
+\newpage
+\section{All 243 maximizers in order eight}
+For $d=7$ there is one singleton. The odd terms in \eqref{eq:bound}
+are the two words with lengths $1,7$ and the twelve words permuting
+$1,2,2,3$. The total $100$ comes from $2\cdot2+12\cdot2^3$.
+For equality with $-100$, each of these products must have its full
+magnitude and every even term must vanish.
+
+In a word of block lengths, a block starts one position after the sum
+of its preceding lengths. This gives the following complete list of
+requirements. The weight of a length-$l$ block starting at $i$ is
+$m_{i,i+l-1}$.
+\[
+\begin{array}{l|c|l|c}
+ \text{words (any order)} &l&\text{possible starts}&\text{required weight}\\\hline
+ 1,7      &7&1,2         &2\\
+ 1,2,2,3  &2&1,2,3,4,5,6,7&2\\
+ 1,2,2,3  &3&1,2,3,4,5,6&2\\
+ 1,2,5    &5&1,2,3,4&0\\
+ 1,3,4    &4&1,2,4,5&0
+\end{array}
+\]
+For the last two rows the partner of the indicated block, of length two
+or three, is already forced to have weight two. Thus each zero product
+forces the displayed weight to vanish. Conversely the five rows make
+the coefficient of $x$ equal to $-100$. The only free entries are
+\[
+ (1,6),\ (2,7),\ (3,8),\ (1,8),\ (3,6).
+\]
+Each can be chosen independently in $\{0,1,2\}$, giving exactly
+$3^5=243$ matrices.
+
+\begin{figure}[h]
+ \centering
+ \includegraphics[width=.96\linewidth]{witness.pdf}
+ \caption{The witness $A_8$ and the two types of terms contributing
+ to its linear coefficient. The five marked entries at left can vary
+ independently. In each decomposition at right a singleton contributes
+ $x$, and each longer block contributes $-2$.}
+\end{figure}
+
+\newpage
+\section{Strict inequality at every larger order}
+For $n\ge4$, taking $a=3\cdot2^{n-3}$ gives
+$\varphi(a)=2^{n-3}$ and hence $c_{n-2}\le3\cdot2^{n-3}$.
+This is unconditional even if the conjectural formula for the
+cototient sequence itself fails at some index.
+
+For $8\le n<400$ use $A_n$. An exact finite verification is included
+here as executable Python. Each list contains coefficients in
+ascending order, and its list length is one plus the polynomial degree.
+\begin{verbatim}
+P = [[1]]
+for n in range(1, 400):
+    row = [0] + P[n-1]
+    for length in (2, 3, 7):
+        if length <= n:
+            for j, value in enumerate(P[n-length]):
+                row[j] -= 2*value
+    P.append(row)
+    if n >= 8:
+        assert max(map(abs, row)) > 3 * 2**(n-3)
+\end{verbatim}
+For $n\ge400$ let $S_n$ have entry $2$ on superdiagonals $1,5$
+and zero on all other superdiagonals. With $\mathrm i^2=-1$, set
+$U_n=\mathrm i^{-n}\det(\mathrm i I-S_n)$. Since
+$\mathrm i^{-2}=\mathrm i^{-6}=-1$, recurrence \eqref{eq:general}
+becomes
+\[
+ U_n=U_{n-1}+2U_{n-2}+2U_{n-6}\quad(n\ge1),\qquad
+ U_0=1,\quad U_j=0\ (j<0).
+\]
+Let $s=65/32$. We have $U_n\ge s^n/3$ for $0\le n\le5$ by the values
+$1,1,3,5,11,21$. The inequality extends by induction because
+$s^{-1}+2s^{-2}+2s^{-6}>1$. Evaluating a degree-$n$ polynomial on
+the unit circle bounds its absolute value by $(n+1)$ times its height.
+It follows that
+\[
+ H_n\ge\frac{(65/32)^n}{3(n+1)} >3\cdot2^{n-3}\qquad(n\ge400).
+\]
+Indeed $(65/64)^{400}>9\cdot401/8$ by integer arithmetic, and
+$(65/64)^n/(n+1)$ increases for $n>63$. This completes
+Theorem~\ref{thm:full}. In particular $H_n/c_{n-2}\to\infty$.
+
+\small
+\begin{thebibliography}{4}
+\bibitem{cpdb} S. E. Thornton. \textit{The Characteristic Polynomial
+Database}, Conjecture~11.
+\href{https://github.com/BohemianMatrices/BohemianMatrices/blob/e0ef047776daf473f7cfaa815478db289ba4f47d/cpdb.md\#L173-L176}{August 25, 2018 version}.
+\href{https://www.bohemianmatrices.com/cpdb/}{Current catalogue}.
+\bibitem{family} S. E. Thornton. \textit{The Characteristic Polynomial
+Database}, \href{https://www.bohemianmatrices.com/cpdb/upperhessenberg/uh_1_subdiag_0_diag_0_1_2}{zero-diagonal upper Hessenberg family with population $\{0,1,2\}$}.
+\bibitem{fasi} M. Fasi. \textit{Determinants of Upper Hessenberg
+Bohemians}, 2021. \href{https://nhigham.com/wp-content/uploads/2021/07/fasi_an21.pdf}{Slides on the status of the CPDB conjectures}.
+\bibitem{oeis} OEIS Foundation Inc. \textit{The On-Line Encyclopedia
+of Integer Sequences}. \href{https://oeis.org/A058764}{A058764}.
+\end{thebibliography}
+\end{document}
